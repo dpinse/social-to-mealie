@@ -23,7 +23,8 @@ export async function findMealieUserByEmail(email: string): Promise<MealieUser |
   if (!wanted) return null
 
   try {
-    const res = await fetch(`${env.MEALIE_URL}/api/admin/users?perPage=500`, {
+    // perPage=-1 makes Mealie return every user
+    const res = await fetch(`${env.MEALIE_URL}/api/admin/users?perPage=-1`, {
       headers: { Authorization: `Bearer ${env.MEALIE_API_KEY}` },
       cache: 'no-store',
     })
