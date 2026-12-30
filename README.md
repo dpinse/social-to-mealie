@@ -16,7 +16,8 @@ videos directly into [Mealie](https://github.com/mealie-recipes/mealie).
 - Pinterest
 
 Other sites may work as well, since the tool uses `yt-dlp` to download videos. If you encounter issues with other
-websites, please open an issue.
+websites, please open an issue. If you have an error with any of this sites, please ensure you have the latest version of yt-dlp as usually this website make changes that break yt-dlp.
+You can do that by removing the container so it fetches yt-dlp again.
 
 > **Note:** If you receive a `BAD_RECIPE` error, it may be due to Mealie’s recipe parsing. If you find a better prompt
 > or solution, feel free to open an issue or PR!
@@ -133,7 +134,8 @@ docker run --restart unless-stopped --name social-to-mealie \
 | EXTRA_PROMPT              | No       | —                           | Additional instructions for AI, such as language translation                                                                                 |
 | YTDLP_VERSION             | No       | `latest`                    | Version of yt-dlp to use                                                                                                                     |
 | PORT                      | No       | `4000`                      | Host port to expose the app on                                                                                                               |
-| COOKIES                   | No       | —                           | Cookies string for yt-dlp to access protected content `NAME=VALUE`                                                                           |
+| COOKIES                   | No       | —                           | Path to a cookies.txt (Netscape format) for yt-dlp, e.g. `/app/cookies.txt` mounted as a volume. Needed for protected content and for comments |
+| CREATOR_COMMENTS          | No       | `true`                      | With COOKIES set: add the comments the creator wrote on their own post (e.g. "full recipe in the pinned comment") to what the AI gets. `false` to skip |
 
 ## Authentication (optional)
 

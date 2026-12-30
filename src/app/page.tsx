@@ -4,6 +4,7 @@ import {Suspense} from "react";
 import {Spinner} from "@/components/ui/spinner";
 import { Button } from '@/components/ui/button';
 import { auth, authEnabled, signOut } from '@/auth';
+import { getTranslations } from 'next-intl/server';
 
 export default async function Page({
   searchParams,
@@ -14,6 +15,7 @@ export default async function Page({
   const tagQuery = sp.tagQuery as string | undefined;
   const tags = (sp.tags as string)?.split(',').filter(Boolean) ?? [];
   const session = authEnabled ? await auth() : null;
+  const t = await getTranslations('Home');
 
   return (
     <div className='flex flex-col items-center justify-center h-screen'>
@@ -27,11 +29,11 @@ export default async function Page({
         >
           <span>{session.user.name ?? session.user.email}</span>
           <Button type='submit' variant='outline' size='sm'>
-            Sign out
+            {t('signOut')}
           </Button>
         </form>
       )}
-      <h1 className='text-3xl font-bold'>Welcome to social to Mealie</h1>
+      <h1 className='text-3xl font-bold'>{t('welcome')}</h1>
         <Suspense fallback={<Spinner />}>
       <RecipeFetcher tags={tags} />
         </Suspense>

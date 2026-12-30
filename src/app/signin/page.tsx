@@ -1,12 +1,8 @@
 import { signIn } from '@/auth';
 import { Button } from '@/components/ui/button';
+import { getTranslations } from 'next-intl/server';
 
-const errorMessages: Record<string, string> = {
-  NoHousehold:
-    'Your account is not linked to a Mealie household. Ask the administrator to add your email to Mealie.',
-  EmailNotVerified:
-    'Your email address has not been verified by the login provider.',
-};
+const knownErrors = ['NoHousehold', 'EmailNotVerified'] as const;
 
 export default async function SignInPage({
   searchParams,
@@ -14,9 +10,10 @@ export default async function SignInPage({
   searchParams: Promise<{ callbackUrl?: string; error?: string }>;
 }) {
   const { callbackUrl, error } = await searchParams;
+  const t = await getTranslations('SignIn');
   const providerName = process.env.AUTH_OIDC_NAME || 'SSO';
   const errorMessage = error
-    ? errorMessages[error] || 'Sign-in failed. Please try again.'
+    ? t(`errors.${knownErrors.find((known) => known === error) ?? 'default'}`)
     : null;
 
   return (
@@ -38,7 +35,7 @@ export default async function SignInPage({
         }}
       >
         <Button type='submit' className='w-64'>
-          Sign in with {providerName}
+          {t('submit', { provider: providerName })}
         </Button>
       </form>
     </div>
