@@ -152,6 +152,8 @@ By default the app has no login, so anyone who can reach it can submit recipes t
 | AUTH_TRUST_HOST         | No              | —       | Set to `true` when running behind a reverse proxy                                            |
 | API_TOKEN               | No              | —       | Static token that lets non-browser clients (the iOS Shortcut) call `/api/get-url` without logging in |
 
+A login lasts 24 hours, then you sign in again. That is also how long a user you disabled at the provider can keep using an open session.
+
 Register this redirect URI at your provider:
 
 ```

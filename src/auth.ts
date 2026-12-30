@@ -8,6 +8,9 @@ export const authEnabled = Boolean(process.env.AUTH_OIDC_ISSUER);
 export const mapUsersEnabled =
   authEnabled && process.env.MEALIE_MAP_USERS === "true";
 
+// Auth.js renews the cookie on every request, so this is counted from login instead.
+const MAX_SESSION_MS = 24 * 60 * 60 * 1000;
+
 export const { handlers, auth, signIn, signOut } = NextAuth({
   providers: authEnabled
     ? [
@@ -40,7 +43,10 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
       return true;
     },
     // `profile` is only present at login, so the lookup is not repeated per request.
+    // Returning null ends the session.
     async jwt({ token, profile }) {
+      if (profile) token.signedInAt = Date.now();
+      if (Date.now() - Number(token.signedInAt ?? 0) > MAX_SESSION_MS) return null;
       if (mapUsersEnabled && profile?.email) {
         const mealieUser = await findMealieUserByEmail(profile.email);
         if (mealieUser) {
@@ -52,6 +58,8 @@ export const { handlers, auth, signIn, signOut } = NextAuth({
           };
         }
       }
+      // Without a household, recipes would end up in the admin's.
+      if (mapUsersEnabled && !token.mealie) return null;
       return token;
     },
     async session({ session, token }) {

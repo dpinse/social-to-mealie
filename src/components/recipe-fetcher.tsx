@@ -41,6 +41,11 @@ export function RecipeFetcher({ tags }: { tags: string[] }) {
                     },
                     body: JSON.stringify({ url, tags }),
                 });
+                // Login expired while the page was open: reloading leads to the sign-in page.
+                if (response.status === 401) {
+                    window.location.reload();
+                    return;
+                }
                 const reader = response.body?.getReader();
                 const decoder = new TextDecoder();
 
